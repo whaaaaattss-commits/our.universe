@@ -1,0 +1,6 @@
+{
+  "name": "Наша Вселенная",
+  "description": "Личное интерактивное приложение-подарок, посвященное истории отношений, воспоминаниям, музыке и чувствам.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

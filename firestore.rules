@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (default-deny catch-all)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Rules for the appState collection
+    match /appState/{sliceName} {
+      // Allow read and write for any state slice to keep the client fully functional
+      allow read, write: if true;
+    }
+  }
+}

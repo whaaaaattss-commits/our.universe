@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "Song": {
+      "title": "Song",
+      "description": "A favorite song in the playlist",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "url": { "type": "string" },
+        "addedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "artist", "url", "addedAt"]
+    },
+    "MemoryStar": {
+      "title": "MemoryStar",
+      "description": "A memory star in the constellation map",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "date": { "type": "string" },
+        "title": { "type": "string" },
+        "story": { "type": "string" },
+        "image": { "type": "string" },
+        "isFirst": { "type": "boolean" }
+      },
+      "required": ["id", "x", "y", "date", "title", "story"]
+    },
+    "LoveReason": {
+      "title": "LoveReason",
+      "description": "A card with a reason to love",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "index": { "type": "number" },
+        "text": { "type": "string" }
+      },
+      "required": ["id", "index", "text"]
+    },
+    "MapPoint": {
+      "title": "MapPoint",
+      "description": "A geographic point on the map of memories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "cityName": { "type": "string" },
+        "title": { "type": "string" },
+        "story": { "type": "string" },
+        "date": { "type": "string" },
+        "image": { "type": "string" },
+        "songId": { "type": "string" },
+        "mapType": { "type": "string" }
+      },
+      "required": ["id", "x", "y", "title", "story", "date"]
+    },
+    "TimeCapsuleLetter": {
+      "title": "TimeCapsuleLetter",
+      "description": "A future letter in the time capsule",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "unlockDate": { "type": "string" },
+        "category": { "type": "string" },
+        "author": { "type": "string" }
+      },
+      "required": ["id", "title", "content", "unlockDate", "category", "author"]
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "description": "A question in the history quiz",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string" },
+        "question": { "type": "string" },
+        "options": { "type": "array" },
+        "correctAnswerIndex": { "type": "number" },
+        "explanation": { "type": "string" }
+      },
+      "required": ["id", "category", "question", "options", "correctAnswerIndex", "explanation"]
+    },
+    "ResearchPaper": {
+      "title": "ResearchPaper",
+      "description": "A mock research paper about relationship statistics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "indexStr": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "stats": { "type": "array" }
+      },
+      "required": ["id", "indexStr", "title", "description", "stats"]
+    },
+    "SecretBonus": {
+      "title": "SecretBonus",
+      "description": "A locked bonus secret matching achievement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "content": { "type": "string" },
+        "isUnlocked": { "type": "boolean" }
+      },
+      "required": ["id", "code", "title", "description", "content", "isUnlocked"]
+    },
+    "GalleryPhoto": {
+      "title": "GalleryPhoto",
+      "description": "A snapshot stored in the gallery",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" }
+      },
+      "required": ["id", "category", "title", "date", "description", "image"]
+    },
+    "AppStateSlice": {
+      "title": "AppStateSlice",
+      "description": "A slice of application state representing lists of objects or settings",
+      "type": "object",
+      "properties": {
+        "list": { "type": "array" },
+        "relationshipStartDate": { "type": "string" },
+        "editPasswordHash": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/appState/{sliceName}": {
+      "schema": "AppStateSlice",
+      "description": "A state slice for a list of items or settings configuration"
+    }
+  }
+}

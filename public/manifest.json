@@ -1,0 +1,22 @@
+{
+  "name": "Наша Вселенная",
+  "short_name": "Вселенная",
+  "description": "Личное интерактивное приложение-подарок, посвященное истории отношений, воспоминаниям, музыке и чувствам.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050510",
+  "theme_color": "#050510",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/icon-512.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
